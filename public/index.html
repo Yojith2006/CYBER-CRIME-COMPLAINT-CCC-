@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Crime Complaint Management System</title>
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean micro-graphics -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* =====================================================================
+           CORE DESIGN SYSTEM (CSS VARIABLES & GLOBAL STYLES)
+           ===================================================================== */
+        :root {
+            --bg-base: #030712;
+            --bg-surface: #0f172a;
+            --bg-panel: #1e293b;
+            --primary: #2563eb;
+            --primary-glow: rgba(37, 99, 235, 0.15);
+            --accent: #d97706; /* Gold/Amber */
+            --accent-glow: rgba(217, 119, 6, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --border-glow: #475569;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            
+            --font-main: 'Outfit', sans-serif;
+            --font-title: 'Space Grotesk', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
+                linear-gradient(rgba(15, 23, 42, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.4) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-glow);
+        }
+
+        a, button, select, input, textarea {
+            font-family: inherit;
+        }
+
+        /* =====================================================================
+           LAYOUT & CONTAINER STRUCTURE
+           ===================================================================== */
+        header {
+            background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            width: 45px;
+            height: 45px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+            color: #fff;
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-title);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(90deg, var(--text-main) 50%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-btn.active {
+            color: var(--text-main);
+            background: var(--primary-glow);
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.1);
+        }
+
+        .nav-btn.active i, .nav-btn.active svg {
+            color: var(--primary);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            min-height: calc(100vh - 180px);
+            padding-bottom: 220px; /* Space for live SQL Monitor panel */
+        }
+
+        /* Banner ticker alerts */
+        .alert-ticker {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #fca5a5;
+        }
+
+        .alert-ticker i, .alert-ticker svg {
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* =====================================================================
+           REUSABLE WEB MODULE COMPONENTS & UTILITIES
+           ===================================================================== */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .card.interactive:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .card.primary-top::before { background: var(--primary); }
+        .card.accent-top::before { background: var(--accent); }
+        .card.success-top::before { background: var(--success); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title i, .card-title svg {
+            color: var(--primary);
+        }
+
+        /* Dashboard KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .kpi-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kpi-value {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 0.25rem;
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .kpi-icon {
+            background: var(--primary-glow);
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .kpi-card.accent .kpi-icon {
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-color: rgba(217, 119, 6, 0.2);
+        }
+
+        .kpi-card.success .kpi-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Buttons & Controls */
+        .btn {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.65rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--border-glow);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background: #b45309;
+            border-color: #b45309;
+            box-shadow: 0 0 12px rgba(217, 119, 6, 0.4);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.65rem 0.95rem;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            nav {
+                overflow-x: auto;
+                padding-bottom: 0.25rem;
+            }
+        }
+
+        /* =====================================================================
+           PORTAL CUSTOM INTERFACES
+           ===================================================================== */
+        .portal-view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .portal-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tables & Lists */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Status Badge colors */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .badge-pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .badge-assigned { background: rgba(37, 99, 235, 0.1); color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.2); }
+        .badge-investigation { background: rgba(139, 92, 246, 0.1); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.2); }
+        .badge-evidence { background: rgba(6, 182, 212, 0.1); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.2); }
+        .badge-resolved { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge-closed { background: rgba(100, 116, 139, 0.1); color: var(--text-muted); border: 1px solid rgba(100, 116, 139, 0.2); }
+
+        .badge-critical { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.25); }
+        .badge-high { background: rgba(217, 119, 6, 0.15); color: var(--accent); border: 1px solid rgba(217, 119, 6, 0.25); }
+        .badge-medium { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.25); }
+        .badge-low { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.25); }
+
+        /* Auth Screen styles */
+        .auth-container {
+            max-width: 480px;
+            margin: 4rem auto;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            text-align: center;
+        }
+
+        .auth-tab.active {
+            color: var(--text-main);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Stepper/Timeline for tracking */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2rem 0;
+            padding: 0 1rem;
+        }
+
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .stepper-progress {
+            position: absolute;
+            top: 15px;
+            left: 2rem;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-circle {
+            border-color: var(--primary);
+            background: var(--primary-glow);
+            color: var(--primary);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+        }
+
+        .step.completed .step-circle {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .step-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .step.active .step-label {
+            color: var(--text-main);
+        }
+
+        /* Timeline History Logs */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--border);
+            margin-top: 1.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.95rem;
+            top: 0.35rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            border: 2px solid var(--bg-base);
+        }
+
+        .timeline-item.active::before {
+            background: var(--primary);
+        }
+
+        .timeline-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .timeline-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 0.15rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Simple flex statistics graph */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .chart-row {
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .chart-label {
+            width: 180px;
+            font-weight: 600;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .chart-bar-wrapper {
+            flex: 1;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 0 1rem;
+        }
+
+        .chart-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        .chart-value {
+            width: 40px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* =====================================================================
+           SQL LABORATORY PAGE STYLING
+           ===================================================================== */
+        .sql-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .sql-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .schema-browser {
+            max-height: 520px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            background: var(--bg-surface);
+        }
+
+        .schema-table-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .schema-table-header {
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            cursor: pointer;
+            color: var(--text-main);
+            padding: 0.25rem 0;
+        }
+
+        .schema-table-header:hover {
+            color: var(--primary);
+        }
+
+        .schema-cols {
+            display: none;
+            padding-left: 1.25rem;
+            margin-top: 0.25rem;
+            border-left: 1px dashed var(--border);
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+        }
+
+        .schema-cols.expanded {
+            display: block;
+        }
+
+        .schema-col-item {
+            padding: 0.15rem 0;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .schema-col-type {
+            color: #6366f1;
+        }
+
+        /* SQL Terminal Input & Output */
+        .sql-terminal-box {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #090d16;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .sql-terminal-header {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .sql-terminal-title {
+            font-family: var(--font-code);
+            font-weight: 500;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sql-editor-textarea {
+            width: 100%;
+            height: 120px;
+            background: transparent;
+            border: none;
+            color: #10b981; /* Glowing code text */
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            padding: 1rem;
+            outline: none;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .sql-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .sql-preset-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-code);
+            transition: all 0.2s ease;
+        }
+
+        .sql-preset-btn:hover {
+            color: var(--text-main);
+            border-color: var(--border-glow);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .sql-output-box {
+            margin-top: 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: rgba(15, 23, 42, 0.95);
+            padding: 1rem;
+            min-height: 100px;
+        }
+
+        .sql-output-empty {
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.85rem;
+        }
+
+        .sql-output-error {
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+        }
+
+        /* ER Diagram modal look */
+        .er-diagram-viewer {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        /* Modal popup utility */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: modalFade 0.25s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .close-btn:hover {
+            color: var(--text-main);
+        }
+
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: var(--font-code);
+            border: 1px solid var(--border);
+            margin: 0.15rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. PORTAL HEADER & NAVIGATION
+         ===================================================================== -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-badge">
+                    <i data-lucide="shield-alert" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>CYBER CRIME PORTAL</h1>
+                    <p>Government of India • MySQL Project Console</p>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="switchPortal('home')">
+                    <i data-lucide="home"></i> Home
+                </button>
+                <button class="nav-btn" onclick="switchPortal('citizen')">
+                    <i data-lucide="user"></i> Citizen Portal
+                </button>
+                <button class="nav-btn" onclick="switchPortal('officer')">
+                    <i data-lucide="shield"></i> Officer Portal
+                </button>
+                <button class="nav-btn" onclick="switchPortal('admin')">
+                    <i data-lucide="sliders"></i> Admin Portal
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. MAIN CONTAINER & VIEW CARDS
+         ===================================================================== -->
+    <div class="main-container">
+        
+        <!-- Danger Warning Ticker -->
+        <div class="alert-ticker">
+            <i data-lucide="alert-triangle"></i>
+            <strong>Active Threats Alert:</strong> Urgent notice on Phishing campaigns impersonating utility bill updates. Keep your OTPs and PINs confidential. National Helpline: 1930.
+        </div>
+
+        <!-- =============================================================
+             VIEW: HOME (STATISTICS & SYSTEM OVERVIEW)
+             ============================================================= -->
+        <div id="portal-home" class="portal-view active">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">Total Filed Complaints</div>
+                        <div class="kpi-value" id="kpi-total-complaints">-</div>
+                    </div>
+                    <div class="kpi-icon"><i data-lucide="file-text"></i></div>
+                </div>
+                <div class="kpi-card accent">
+                    <div>
+                        <div class="kpi-label">Active Investigations</div>
+                        <div class="kpi-value" id="kpi-active-cases">-</div>
+                    </div>
+                    <div class="kpi-icon"><i data-lucide="activity"></i></div>
+                </div>
+                <div class="kpi-card success">
+                    <div>
+                        <div class="kpi-label">Cases Solved / Closed</div>
+                        <div class="kpi-value" id="kpi-solved-cases">-</div>
+                    </div>
+                    <div class="kpi-icon"><i data-lucide="check-circle2"></i></div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <!-- Real-time SQL aggregation view graph -->
+                <div class="card primary-top">
+                    <div class="card-header">
+                        <h2 class="card-title"><i data-lucide="bar-chart-3"></i> Crime Category Statistics</h2>
+                        <span class="timeline-time">Live SQL Aggregation</span>
+                    </div>
+                    <div class="chart-container" id="crime-chart-data">
+                        <!-- Filled by JS -->
+                        <div class="sql-output-empty">Loading SQL aggregate views...</div>
+                    </div>
+                </div>
+
+                <div class="card accent-top">
+                    <div class="card-header">
+                        <h2 class="card-title"><i data-lucide="info"></i> SQL Project Highlights</h2>
+                        <span class="timeline-time">University Syllabus Checklist</span>
+                    </div>
+                    <div style="font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.65rem;">
+                        <p><strong>Primary / Foreign Keys:</strong> Declared across 8 tables with <code>ON DELETE CASCADE</code> integrity rules.</p>
+                        <p><strong>Database Triggers:</strong> 3 triggers handle audit-log inserts (<code>StatusHistory</code>) and status switches when officer assignments take place.</p>
+                        <p><strong>Database Views:</strong> <code>v_complaint_details</code>, <code>v_officer_workload</code>, and <code>v_crime_statistics</code> dynamically calculate statistics.</p>
+                        <p><strong>Complex Queries:</strong> View reports using advanced SQL features like Date difference (<code>DATEDIFF</code>), subqueries, CTEs, and multi-table Joins in the <strong>SQL Lab</strong> tab.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================
+             VIEW: CITIZEN PORTAL (LOGIN, FILE, TRACK STATUS)
+             ============================================================= -->
+        <div id="portal-citizen" class="portal-view">
+            <!-- NOT LOGGED IN STATE -->
+            <div id="citizen-auth" class="auth-container card primary-top">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('citizen-login-form', this)">Citizen Login</button>
+                    <button class="auth-tab" onclick="switchAuthTab('citizen-register-form', this)">Citizen Register</button>
+                </div>
+                
+                <!-- Citizen Login Form -->
+                <form id="citizen-login-form" onsubmit="handleCitizenLogin(event)">
+                    <div class="form-group">
+                        <label for="citizen-login-email">Registered Email</label>
+                        <input type="email" id="citizen-login-email" class="form-control" placeholder="example@gmail.com" required value="ramesh.kumar@gmail.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i data-lucide="log-in"></i> Sign In to Portal
+                    </button>
+                </form>
+
+                <!-- Citizen Register Form -->
+                <form id="citizen-register-form" style="display: none;" onsubmit="handleCitizenRegister(event)">
+                    <div class="form-group">
+                        <label for="cit-reg-name">Full Name (As in Aadhaar)</label>
+                        <input type="text" id="cit-reg-name" class="form-control" placeholder="Ramesh Kumar" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cit-reg-email">Email Address</label>
+                            <input type="email" id="cit-reg-email" class="form-control" placeholder="example@gmail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cit-reg-phone">Phone Number</label>
+                            <input type="tel" id="cit-reg-phone" class="form-control" placeholder="9876543210" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cit-reg-aadhaar">Aadhaar Card Number (12 Digits)</label>
+                        <input type="text" id="cit-reg-aadhaar" class="form-control" placeholder="123456789012" pattern="\d{12}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cit-reg-address">Residential Address</label>
+                        <textarea id="cit-reg-address" class="form-control" rows="2" placeholder="Complete address detail..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%;">
+                        <i data-lucide="user-plus"></i> Submit & Register Account
+                    </button>
+                </form>
+            </div>
+
+            <!-- LOGGED IN STATE -->
+            <div id="citizen-dashboard" style="display: none;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(15, 23, 42, 0.95) 100%);">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <h2>Welcome, <span id="cit-session-name" style="color: var(--primary);">Citizen</span></h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">View status of lodged cases or file a new cyber incident immediately.</p>
+                        </div>
+                        <button class="btn" onclick="logoutCitizen()"><i data-lucide="log-out"></i> Log Out</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <!-- File Incident Form -->
+                    <div class="card primary-top">
+                        <div class="card-header">
+                            <h2 class="card-title"><i data-lucide="plus-circle"></i> File a Cyber Incident</h2>
+                        </div>
+                        <form onsubmit="handleFileComplaint(event)">
+                            <div class="form-group">
+                                <label for="comp-crime-type">Crime Category</label>
+                                <select id="comp-crime-type" class="form-control" required>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-title">Incident Title (Short Summary)</label>
+                                <input type="text" id="comp-title" class="form-control" placeholder="Example: Unauthorized UPI transfer of Rs 5000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-desc">Detailed Description (Include transaction IDs/Links/Context)</label>
+                                <textarea id="comp-desc" class="form-control" rows="3" placeholder="Provide complete facts of the incident..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="comp-date">Date of Occurrence</label>
+                                    <input type="date" id="comp-date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="comp-location">Location / City</label>
+                                    <input type="text" id="comp-location" class="form-control" placeholder="New Delhi" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Evidence Section -->
+                            <div style="border: 1px dashed var(--border); padding: 1rem; border-radius: 8px; margin-bottom: 1.25rem;">
+                                <h4 style="font-size: 0.85rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.35rem; color: var(--accent);">
+                                    <i data-lucide="file-up"></i> Digital Evidence Attachment
+                                </h4>
+                                <div class="form-group">
+                                    <label for="comp-ev-name">Evidence File Name</label>
+                                    <input type="text" id="comp-ev-name" class="form-control" placeholder="screenshot_chat_logs.png">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="comp-ev-desc">Brief Description of Evidence</label>
+                                    <input type="text" id="comp-ev-desc" class="form-control" placeholder="Contains threats sent by fraudster account">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i data-lucide="send"></i> Lodge Complaint & Trigger SQL Triggers
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Track Filed Complaints List -->
+                    <div class="card accent-top">
+                        <div class="card-header">
+                            <h2 class="card-title"><i data-lucide="list"></i> Your Filed Incidents</h2>
+                        </div>
+                        <div id="citizen-complaint-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================
+             VIEW: OFFICER PORTAL (LOGIN & INVESTIGATION ACTIONS)
+             ============================================================= -->
+        <div id="portal-officer" class="portal-view">
+            <!-- NOT LOGGED IN STATE -->
+            <div id="officer-auth" class="auth-container card primary-top">
+                <div class="card-header" style="justify-content: center; border-bottom: none;">
+                    <h2 class="card-title" style="font-size: 1.35rem;"><i data-lucide="shield"></i> Officer Secure Access</h2>
+                </div>
+                <form onsubmit="handleOfficerLogin(event)">
+                    <div class="form-group">
+                        <label for="officer-email">Official Government Email</label>
+                        <input type="email" id="officer-email" class="form-control" placeholder="officer@cybercrime.gov.in" required value="amit.verma@cybercrime.gov.in">
+                    </div>
+                    <div class="form-group">
+                        <label for="officer-badge">Police Badge Number</label>
+                        <input type="text" id="officer-badge" class="form-control" placeholder="POL-CYB-XXX" required value="POL-CYB-002">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i data-lucide="shield-check"></i> Validate Credentials & Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- LOGGED IN STATE -->
+            <div id="officer-dashboard" style="display: none;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(217, 119, 6, 0.08) 0%, rgba(15, 23, 42, 0.95) 100%);">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <h2>Officer: <span id="officer-session-name" style="color: var(--accent);">Officer Name</span></h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);"><span id="officer-session-rank">-</span> • <span id="officer-session-dept">-</span></p>
+                        </div>
+                        <button class="btn" onclick="logoutOfficer()"><i data-lucide="log-out"></i> Log Out</button>
+                    </div>
+                </div>
+
+                <div class="card accent-top">
+                    <div class="card-header">
+                        <h2 class="card-title"><i data-lucide="folder-git2"></i> Assigned Investigation Folders</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Citizen</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Assigned On</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="officer-cases-table">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================
+             VIEW: ADMIN PORTAL (ASSIGNMENTS & OFFICER MANAGEMENT)
+             ============================================================= -->
+        <div id="portal-admin" class="portal-view">
+            <!-- NOT LOGGED IN STATE -->
+            <div id="admin-auth" class="auth-container card primary-top">
+                <div class="card-header" style="justify-content: center; border-bottom: none;">
+                    <h2 class="card-title" style="font-size: 1.35rem;"><i data-lucide="sliders"></i> Admin Control Portal</h2>
+                </div>
+                <form onsubmit="handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="admin-email">Admin Login Email</label>
+                        <input type="email" id="admin-email" class="form-control" placeholder="admin@cybercrime.gov.in" required value="admin.rakesh@cybercrime.gov.in">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i data-lucide="key-round"></i> Login to System Dashboard
+                    </button>
+                </form>
+            </div>
+
+            <!-- LOGGED IN STATE -->
+            <div id="admin-dashboard" style="display: none;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(15, 23, 42, 0.95) 100%);">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <h2>System Administrator Console</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Logged in as: <span id="admin-session-name" style="color: var(--primary);">-</span></p>
+                        </div>
+                        <button class="btn" onclick="logoutAdmin()"><i data-lucide="log-out"></i> Log Out</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- Assign Cases Section -->
+                    <div class="card primary-top">
+                        <div class="card-header">
+                            <h2 class="card-title"><i data-lucide="user-check"></i> Assign Incidents to Officers</h2>
+                        </div>
+                        <form onsubmit="handleAssignComplaint(event)">
+                            <div class="form-group">
+                                <label for="assign-complaint-select">Select Complaint Case File</label>
+                                <select id="assign-complaint-select" class="form-control" required>
+                                    <!-- Filled by JS -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="assign-officer-select">Select Officer for Investigation</label>
+                                <select id="assign-officer-select" class="form-control" required>
+                                    <!-- Filled by JS -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="assign-remarks">Assignment Special Remarks</label>
+                                <textarea id="assign-remarks" class="form-control" rows="2" placeholder="Enter specific instructions for the officer..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i data-lucide="clipboard-check"></i> Complete Assignment & Update Case
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Register Officer Section -->
+                    <div class="card accent-top">
+                        <div class="card-header">
+                            <h2 class="card-title"><i data-lucide="plus-circle"></i> Onboard Investigation Officer</h2>
+                        </div>
+                        <form onsubmit="handleRegisterOfficer(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="off-reg-name">Officer Full Name</label>
+                                    <input type="text" id="off-reg-name" class="form-control" placeholder="Inspector Devendra" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="off-reg-badge">Badge ID Number (Unique)</label>
+                                    <input type="text" id="off-reg-badge" class="form-control" placeholder="POL-CYB-005" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="off-reg-rank">Officer Rank</label>
+                                    <input type="text" id="off-reg-rank" class="form-control" placeholder="Sub-Inspector" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="off-reg-dept">Division/Department</label>
+                                    <input type="text" id="off-reg-dept" class="form-control" placeholder="Social Media Crimes Cell" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="off-reg-email">Gov Email</label>
+                                    <input type="email" id="off-reg-email" class="form-control" placeholder="devendra.si@cybercrime.gov.in" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="off-reg-phone">Contact Number</label>
+                                    <input type="tel" id="off-reg-phone" class="form-control" placeholder="9876543211" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-accent" style="width: 100%;">
+                                <i data-lucide="user-plus"></i> Save Officer to Database
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Officer Workloads View (SQL View dynamically computed) -->
+                <div class="card success-top">
+                    <div class="card-header">
+                        <h2 class="card-title"><i data-lucide="users"></i> Officer Load Analytics</h2>
+                        <span class="timeline-time">Computed dynamically from v_officer_workload</span>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Badge</th>
+                                    <th>Name</th>
+                                    <th>Rank</th>
+                                    <th>Active Cases</th>
+                                    <th>Resolved Cases</th>
+                                    <th>Closed Cases</th>
+                                    <th>Total Assigned</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-officer-workload-table">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================
+             VIEW: SQL LABORATORY (INTERACTIVE DATABASE EXPLORER)
+             ============================================================= -->
+        <div id="portal-sql-lab" class="portal-view">
+            <div class="sql-layout">
+                <!-- Left Sidebar: Schema Browser -->
+                <div>
+                    <h3 style="font-family: var(--font-title); font-size: 1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.35rem;">
+                        <i data-lucide="database"></i> Schema Tables
+                    </h3>
+                    <div class="schema-browser" id="schema-browser-list">
+                        <!-- Filled by JS with expand/collapse columns -->
+                    </div>
+                    
+                    <a href="/schema.sql" download class="btn" style="margin-top: 1rem; width: 100%; font-size: 0.8rem; padding: 0.5rem;">
+                        <i data-lucide="download"></i> Download schema.sql
+                    </a>
+                </div>
+
+                <!-- Right SQL Console Area -->
+                <div>
+                    <div class="sql-terminal-box">
+                        <div class="sql-terminal-header">
+                            <div class="sql-terminal-title">
+                                <i data-lucide="terminal"></i> SQL Console (cybercrime)
+                            </div>
+                            <div style="font-family: var(--font-code); font-size: 0.75rem;">MySQL Engine</div>
+                        </div>
+                        <textarea id="sql-query-input" class="sql-editor-textarea" spellcheck="false">SELECT * FROM v_complaint_details;</textarea>
+                    </div>
+
+                    <!-- Presets to load queries quickly -->
+                    <div class="sql-presets">
+                        <button class="sql-preset-btn" onclick="loadSQLPreset('SELECT * FROM v_complaint_details;')">Show All Complaints (View)</button>
+                        <button class="sql-preset-btn" onclick="loadSQLPreset('SELECT * FROM v_officer_workload;')">Show Officer Caseloads (View)</button>
+                        <button class="sql-preset-btn" onclick="loadSQLPreset('SELECT * FROM v_crime_statistics;')">Resolution Rates by Crime (View)</button>
+                        <button class="sql-preset-btn" onclick="loadSQLPreset('SELECT * FROM StatusHistory WHERE ComplaintID = 1 ORDER BY ChangedAt ASC;')">Track Audit Log (Triggers)</button>
+                        <button class="sql-preset-btn" onclick="loadSQLPreset('SELECT o.FullName, COUNT(a.AssignmentID) AS ActiveCases\nFROM Officers o\nLEFT JOIN Assignments a ON o.OfficerID = a.OfficerID AND a.Status = \'Active\'\nGROUP BY o.OfficerID;\n')">Caseload Group By</button>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="executeSQLQuery()" style="flex: 1; padding: 0.75rem;">
+                            <i data-lucide="play"></i> Execute SQL Statement
+                        </button>
+                        <button class="btn" onclick="clearSQLOutput()"><i data-lucide="refresh-cw"></i> Clear Output</button>
+                    </div>
+
+                    <!-- SQL Results Output Panel -->
+                    <div class="sql-output-box" id="sql-output-panel">
+                        <div class="sql-output-empty">Press "Execute SQL Statement" to see results here.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Mermaid ER Diagram presentation -->
+            <div class="er-diagram-viewer">
+                <h3 style="font-family: var(--font-title); margin-bottom: 1rem;"><i data-lucide="workflow"></i> Logical Entity-Relationship Structure</h3>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <div class="info-pill"><strong style="color: var(--primary);">Users</strong> (Citizen login)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">CrimeTypes</strong> (Categories)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">Complaints</strong> (Incidents)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">Evidence</strong> (Digital files)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">Officers</strong> (Cyber cops)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">Assignments</strong> (Admins allocate cases)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">StatusHistory</strong> (Audit trails)</div>
+                    <div class="info-pill"><strong style="color: var(--primary);">Admins</strong> (Platform Control)</div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">All tables enforce strict constraints including Foreign Key cascades and CHECK boundaries.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =====================================================================
+         3. MODALS (COMPLAINT DETAILS VIEW & STATUS HISTORY TIMELINE)
+         ===================================================================== -->
+    <div class="modal" id="complaint-details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-case-title" style="font-family: var(--font-title);">Case Details</h3>
+                <button class="close-btn" onclick="closeModal('complaint-details-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
+                    <div>
+                        <strong style="color: var(--text-muted);">Complaint Reference ID:</strong>
+                        <p id="modal-case-id" style="font-family: var(--font-code); font-weight: 600;"></p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-muted);">Current Status:</strong>
+                        <div><span id="modal-case-status" class="badge badge-pending">Pending</span></div>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-muted);">Crime Category:</strong>
+                        <p id="modal-case-category"></p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-muted);">Severity:</strong>
+                        <p id="modal-case-severity"></p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-muted);">Citizen:</strong>
+                        <p id="modal-case-citizen"></p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-muted);">Assigned Officer:</strong>
+                        <p id="modal-case-officer"></p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: var(--text-muted);">Incident Description:</strong>
+                    <p id="modal-case-desc" style="font-size: 0.9rem; background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); margin-top: 0.35rem; white-space: pre-wrap;"></p>
+                </div>
+
+                <!-- Evidence Section -->
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Attached Digital Evidence:</strong>
+                    <div id="modal-evidence-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Update Status Form (Only visible to logged-in Officers) -->
+                <div id="officer-action-section" style="display: none; border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                    <h4 style="font-family: var(--font-title); margin-bottom: 1rem; color: var(--accent);"><i data-lucide="edit"></i> Update Investigation File</h4>
+                    <form onsubmit="handleUpdateStatus(event)">
+                        <div class="form-group">
+                            <label for="update-case-status-select">Select New Status</label>
+                            <select id="update-case-status-select" class="form-control" required>
+                                <option value="Under Investigation">Under Investigation</option>
+                                <option value="Evidence Gathered">Evidence Gathered</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-case-remarks">Investigation Case Notes / Remarks</label>
+                            <textarea id="update-case-remarks" class="form-control" rows="2" placeholder="Record findings, IP details, notice responses..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">
+                            <i data-lucide="check-square"></i> Log Status Change to SQL StatusHistory
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Progress Audit Trail -->
+                <div style="border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                    <strong style="color: var(--text-muted);"><i data-lucide="history"></i> Investigation Audit Log (Triggers)</strong>
+                    <div class="timeline" id="modal-timeline">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SQL Monitor Panel Removed -->
+
+    <!-- =====================================================================
+         5. JAVASCRIPT APP CONTROLLER LOGIC
+         ===================================================================== -->
+    <script>
+        // --- GLOBAL SESSION STATES ---
+        let currentCitizen = JSON.parse(localStorage.getItem('cit_user')) || null;
+        let currentOfficer = JSON.parse(localStorage.getItem('off_user')) || null;
+        let currentAdmin = JSON.parse(localStorage.getItem('adm_user')) || null;
+
+        // Static Database Schema representation for left bar
+        const SCHEMA_DATA = {
+            'CrimeTypes': [
+                {name: 'CrimeTypeID', type: 'INT (PK)'},
+                {name: 'TypeName', type: 'VARCHAR(100)'},
+                {name: 'Description', type: 'TEXT'},
+                {name: 'SeverityLevel', type: 'VARCHAR(10)'}
+            ],
+            'Users': [
+                {name: 'UserID', type: 'INT (PK)'},
+                {name: 'FullName', type: 'VARCHAR(100)'},
+                {name: 'Email', type: 'VARCHAR(100)'},
+                {name: 'Phone', type: 'VARCHAR(15)'},
+                {name: 'AadhaarNumber', type: 'CHAR(12)'},
+                {name: 'Address', type: 'TEXT'},
+                {name: 'CreatedAt', type: 'DATETIME'}
+            ],
+            'Officers': [
+                {name: 'OfficerID', type: 'INT (PK)'},
+                {name: 'FullName', type: 'VARCHAR(100)'},
+                {name: 'BadgeNumber', type: 'VARCHAR(20)'},
+                {name: 'OfficerRank', type: 'VARCHAR(50)'},
+                {name: 'Email', type: 'VARCHAR(100)'},
+                {name: 'Phone', type: 'VARCHAR(15)'},
+                {name: 'Department', type: 'VARCHAR(100)'},
+                {name: 'CreatedAt', type: 'DATETIME'}
+            ],
+            'Admins': [
+                {name: 'AdminID', type: 'INT (PK)'},
+                {name: 'FullName', type: 'VARCHAR(100)'},
+                {name: 'Email', type: 'VARCHAR(100)'},
+                {name: 'Phone', type: 'VARCHAR(15)'},
+                {name: 'CreatedAt', type: 'DATETIME'}
+            ],
+            'Complaints': [
+                {name: 'ComplaintID', type: 'INT (PK)'},
+                {name: 'UserID', type: 'INT (FK)'},
+                {name: 'CrimeTypeID', type: 'INT (FK)'},
+                {name: 'Title', type: 'VARCHAR(200)'},
+                {name: 'Description', type: 'TEXT'},
+                {name: 'DateOfOccurrence', type: 'DATE'},
+                {name: 'Location', type: 'VARCHAR(255)'},
+                {name: 'Status', type: 'VARCHAR(30)'},
+                {name: 'CreatedAt', type: 'DATETIME'},
+                {name: 'UpdatedAt', type: 'DATETIME'}
+            ],
+            'Assignments': [
+                {name: 'AssignmentID', type: 'INT (PK)'},
+                {name: 'ComplaintID', type: 'INT (FK)'},
+                {name: 'OfficerID', type: 'INT (FK)'},
+                {name: 'AssignedByAdminID', type: 'INT (FK)'},
+                {name: 'AssignedDate', type: 'DATETIME'},
+                {name: 'Status', type: 'VARCHAR(20)'},
+                {name: 'Remarks', type: 'TEXT'}
+            ],
+            'Evidence': [
+                {name: 'EvidenceID', type: 'INT (PK)'},
+                {name: 'ComplaintID', type: 'INT (FK)'},
+                {name: 'FileName', type: 'VARCHAR(255)'},
+                {name: 'FilePath', type: 'VARCHAR(500)'},
+                {name: 'FileType', type: 'VARCHAR(50)'},
+                {name: 'FileSizeKB', type: 'INT'},
+                {name: 'UploadedAt', type: 'DATETIME'},
+                {name: 'Description', type: 'TEXT'}
+            ],
+            'StatusHistory': [
+                {name: 'HistoryID', type: 'INT (PK)'},
+                {name: 'ComplaintID', type: 'INT (FK)'},
+                {name: 'Status', type: 'VARCHAR(30)'},
+                {name: 'ChangedBy', type: 'VARCHAR(20)'},
+                {name: 'ChangedByID', type: 'INT'},
+                {name: 'Remarks', type: 'TEXT'},
+                {name: 'ChangedAt', type: 'DATETIME'}
+            ]
+        };
+
+        // --- SQL TELEMETRY PANEL LOGIC (DISABLED) ---
+        function logSqlToMonitor(sqlString) {}
+        function clearMonitorLogs() {}
+        function toggleMonitorCollapse() {}
+
+        // --- APP LOAD INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadKPINumbers();
+            loadCrimeStatsChart();
+            loadCrimeTypesSelect();
+            initSchemaBrowser();
+            
+            // Restore sessions visually
+            restoreSessions();
+        });
+
+        function switchAuthTab(formId, tabBtn) {
+            // Remove active class from sibling tabs
+            const parent = tabBtn.parentElement;
+            parent.querySelectorAll('.auth-tab').forEach(btn => btn.classList.remove('active'));
+            tabBtn.classList.add('active');
+
+            // Hide both forms
+            document.getElementById('citizen-login-form').style.display = 'none';
+            document.getElementById('citizen-register-form').style.display = 'none';
+
+            // Show selected form
+            document.getElementById(formId).style.display = 'block';
+        }
+
+        function switchPortal(portalId) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const clickedBtn = Array.from(document.querySelectorAll('.nav-btn')).find(btn => btn.getAttribute('onclick').includes(portalId));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            document.querySelectorAll('.portal-view').forEach(view => view.classList.remove('active'));
+            document.getElementById(`portal-${portalId}`).classList.add('active');
+
+            if (portalId === 'home') {
+                loadKPINumbers();
+                loadCrimeStatsChart();
+            } else if (portalId === 'citizen' && currentCitizen) {
+                loadCitizenComplaints();
+            } else if (portalId === 'officer' && currentOfficer) {
+                loadOfficerComplaints();
+            } else if (portalId === 'admin' && currentAdmin) {
+                loadAdminAssignOptions();
+                loadOfficerWorkloadsTable();
+            }
+        }
+
+        function restoreSessions() {
+            if (currentCitizen) {
+                document.getElementById('citizen-auth').style.display = 'none';
+                document.getElementById('citizen-dashboard').style.display = 'block';
+                document.getElementById('cit-session-name').innerText = currentCitizen.FullName;
+                loadCitizenComplaints();
+            }
+            if (currentOfficer) {
+                document.getElementById('officer-auth').style.display = 'none';
+                document.getElementById('officer-dashboard').style.display = 'block';
+                document.getElementById('officer-session-name').innerText = currentOfficer.FullName;
+                document.getElementById('officer-session-rank').innerText = currentOfficer.OfficerRank;
+                document.getElementById('officer-session-dept').innerText = currentOfficer.Department;
+                loadOfficerComplaints();
+            }
+            if (currentAdmin) {
+                document.getElementById('admin-auth').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'block';
+                document.getElementById('admin-session-name').innerText = currentAdmin.FullName;
+                loadAdminAssignOptions();
+                loadOfficerWorkloadsTable();
+            }
+        }
+
+        // --- API FETCHES WITH TELEMETRY CAPTURES ---
+        async function loadKPINumbers() {
+            try {
+                const res = await fetch('/api/complaints');
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                const complaintsList = data.data;
+                const total = complaintsList.length;
+                const solved = complaintsList.filter(c => c.Status === 'Resolved' || c.Status === 'Closed').length;
+                const active = total - solved;
+
+                document.getElementById('kpi-total-complaints').innerText = total;
+                document.getElementById('kpi-active-cases').innerText = active;
+                document.getElementById('kpi-solved-cases').innerText = solved;
+            } catch (err) {
+                console.error('Error fetching KPIs:', err);
+            }
+        }
+
+        async function loadCrimeStatsChart() {
+            try {
+                const res = await fetch('/api/reports/crime-stats');
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                const stats = data.data;
+                const chartBox = document.getElementById('crime-chart-data');
+                if (stats.length === 0) {
+                    chartBox.innerHTML = '<div class="sql-output-empty">No complaints recorded yet.</div>';
+                    return;
+                }
+
+                const maxComplaints = Math.max(...stats.map(s => s.TotalComplaints), 1);
+                
+                let html = '';
+                stats.forEach(stat => {
+                    const pct = (stat.TotalComplaints / maxComplaints) * 100;
+                    const resRateText = stat.ResolutionRatePercent !== null ? `(${stat.ResolutionRatePercent}% solved)` : '';
+                    html += `
+                        <div class="chart-row">
+                            <div class="chart-label" title="${stat.CrimeType}">${stat.CrimeType}</div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="chart-value">${stat.TotalComplaints} <span style="font-size:0.65rem; color:var(--text-muted); font-weight:normal;">${resRateText}</span></div>
+                        </div>
+                    `;
+                });
+                chartBox.innerHTML = html;
+            } catch (err) {
+                console.error('Error loading chart:', err);
+            }
+        }
+
+        async function loadCrimeTypesSelect() {
+            try {
+                const res = await fetch('/api/crime-types');
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                const types = data.data;
+                
+                const select = document.getElementById('comp-crime-type');
+                select.innerHTML = types.map(t => `<option value="${t.CrimeTypeID}">${t.TypeName} [${t.SeverityLevel}]</option>`).join('');
+            } catch (err) {
+                console.error('Error loading categories:', err);
+            }
+        }
+
+        // --- CITIZEN CONTROLLERS ---
+        async function handleCitizenLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('citizen-login-email').value;
+            try {
+                const res = await fetch('/api/auth/citizen/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    currentCitizen = data.user;
+                    localStorage.setItem('cit_user', JSON.stringify(currentCitizen));
+                    restoreSessions();
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                alert('Connection failure: ' + err.message);
+            }
+        }
+
+        async function handleCitizenRegister(e) {
+            e.preventDefault();
+            const payload = {
+                fullName: document.getElementById('cit-reg-name').value,
+                email: document.getElementById('cit-reg-email').value,
+                phone: document.getElementById('cit-reg-phone').value,
+                aadhaar: document.getElementById('cit-reg-aadhaar').value,
+                address: document.getElementById('cit-reg-address').value
+            };
+            try {
+                const res = await fetch('/api/auth/citizen/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    alert('Registration Successful!');
+                    currentCitizen = data.user;
+                    localStorage.setItem('cit_user', JSON.stringify(currentCitizen));
+                    restoreSessions();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Registration failed: ' + err.message);
+            }
+        }
+
+        function logoutCitizen() {
+            currentCitizen = null;
+            localStorage.removeItem('cit_user');
+            document.getElementById('citizen-dashboard').style.display = 'none';
+            document.getElementById('citizen-auth').style.display = 'block';
+        }
+
+        async function handleFileComplaint(e) {
+            e.preventDefault();
+            const payload = {
+                userId: currentCitizen.UserID,
+                crimeTypeId: parseInt(document.getElementById('comp-crime-type').value),
+                title: document.getElementById('comp-title').value,
+                description: document.getElementById('comp-desc').value,
+                dateOfOccurrence: document.getElementById('comp-date').value,
+                location: document.getElementById('comp-location').value,
+                evidenceName: document.getElementById('comp-ev-name').value || null,
+                evidenceDescription: document.getElementById('comp-ev-desc').value || null
+            };
+            try {
+                const res = await fetch('/api/complaints', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    alert('Complaint registered successfully in MySQL!');
+                    e.target.reset();
+                    loadCitizenComplaints();
+                    loadCrimeTypesSelect(); 
+                } else {
+                    alert('Database error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Failed: ' + err.message);
+            }
+        }
+
+        async function loadCitizenComplaints() {
+            try {
+                const res = await fetch(`/api/complaints?userId=${currentCitizen.UserID}`);
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                const complaints = data.data;
+                const listContainer = document.getElementById('citizen-complaint-list');
+                if (complaints.length === 0) {
+                    listContainer.innerHTML = '<div class="sql-output-empty">You have not registered any incidents.</div>';
+                    return;
+                }
+
+                listContainer.innerHTML = complaints.map(c => `
+                    <div class="card interactive" onclick="viewComplaintDetails(${c.ComplaintID})" style="padding: 1rem; border-color: rgba(37, 99, 235, 0.15); margin-bottom:0.75rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                            <span style="font-family:var(--font-code); font-size:0.75rem; color:var(--text-muted);">Case #${c.ComplaintID}</span>
+                            <span class="badge ${getStatusBadgeClass(c.Status)}">${c.Status}</span>
+                        </div>
+                        <h4 style="font-size:0.95rem; font-weight:600; color:var(--text-main); margin-bottom:0.25rem;">${c.Title}</h4>
+                        <p style="font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                            <span>Category: ${c.CrimeType}</span>
+                            <span>Date: ${c.DateOfOccurrence}</span>
+                        </p>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('Error loading complaints:', err);
+            }
+        }
+
+        // --- OFFICER CONTROLLERS ---
+        async function handleOfficerLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('officer-email').value;
+            const badgeNumber = document.getElementById('officer-badge').value;
+            try {
+                const res = await fetch('/api/auth/officer/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, badgeNumber })
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    currentOfficer = data.user;
+                    localStorage.setItem('off_user', JSON.stringify(currentOfficer));
+                    restoreSessions();
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                alert('Connection error: ' + err.message);
+            }
+        }
+
+        function logoutOfficer() {
+            currentOfficer = null;
+            localStorage.removeItem('off_user');
+            document.getElementById('officer-dashboard').style.display = 'none';
+            document.getElementById('officer-auth').style.display = 'block';
+        }
+
+        async function loadOfficerComplaints() {
+            try {
+                const res = await fetch(`/api/complaints?officerId=${currentOfficer.OfficerID}`);
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                const complaints = data.data;
+                const tableBody = document.getElementById('officer-cases-table');
+                if (complaints.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="7" class="sql-output-empty">No active investigation assignments found.</td></tr>';
+                    return;
+                }
+
+                tableBody.innerHTML = complaints.map(c => `
+                    <tr>
+                        <td style="font-family:var(--font-code); font-weight:600;">#${c.ComplaintID}</td>
+                        <td style="font-weight:500;">${c.Title}</td>
+                        <td>${c.CitizenName}</td>
+                        <td><span class="badge ${getSeverityBadgeClass(c.SeverityLevel)}">${c.SeverityLevel}</span></td>
+                        <td><span class="badge ${getStatusBadgeClass(c.Status)}">${c.Status}</span></td>
+                        <td style="font-size:0.8rem; color:var(--text-muted);">${c.AssignedDate ? c.AssignedDate.split('T')[0] : 'N/A'}</td>
+                        <td>
+                            <button class="btn" style="padding:0.35rem 0.65rem; font-size:0.75rem;" onclick="viewComplaintDetails(${c.ComplaintID}, true)">
+                                <i data-lucide="eye" style="width:12px; height:12px;"></i> View File
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+                lucide.createIcons();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // --- ADMIN CONTROLLERS ---
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            try {
+                const res = await fetch('/api/auth/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    currentAdmin = data.user;
+                    localStorage.setItem('adm_user', JSON.stringify(currentAdmin));
+                    restoreSessions();
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        function logoutAdmin() {
+            currentAdmin = null;
+            localStorage.removeItem('adm_user');
+            document.getElementById('admin-dashboard').style.display = 'none';
+            document.getElementById('admin-auth').style.display = 'block';
+        }
+
+        async function loadAdminAssignOptions() {
+            try {
+                const cRes = await fetch('/api/complaints');
+                const cData = await cRes.json();
+                logSqlToMonitor(cData.sql);
+                const complaints = cData.data;
+                
+                const cSelect = document.getElementById('assign-complaint-select');
+                cSelect.innerHTML = complaints.map(c => `
+                    <option value="${c.ComplaintID}">
+                        Case #${c.ComplaintID} - ${c.Title} (${c.Status}) [${c.AssignedOfficer ? 'Assigned: ' + c.AssignedOfficer : 'UNASSIGNED'}]
+                    </option>
+                `).join('');
+
+                const oRes = await fetch('/api/officers');
+                const oData = await oRes.json();
+                logSqlToMonitor(oData.sql);
+                const officers = oData.data;
+                
+                const oSelect = document.getElementById('assign-officer-select');
+                oSelect.innerHTML = officers.map(o => `
+                    <option value="${o.OfficerID}">${o.FullName} [${o.OfficerRank} - ${o.Department}]</option>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function handleAssignComplaint(e) {
+            e.preventDefault();
+            const payload = {
+                complaintId: parseInt(document.getElementById('assign-complaint-select').value),
+                officerId: parseInt(document.getElementById('assign-officer-select').value),
+                adminId: currentAdmin.AdminID,
+                remarks: document.getElementById('assign-remarks').value
+            };
+            try {
+                const res = await fetch('/api/assignments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    alert('Case Assignment complete. SQL triggers ran successfully.');
+                    document.getElementById('assign-remarks').value = '';
+                    loadAdminAssignOptions();
+                    loadOfficerWorkloadsTable();
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function handleRegisterOfficer(e) {
+            e.preventDefault();
+            const payload = {
+                fullName: document.getElementById('off-reg-name').value,
+                badgeNumber: document.getElementById('off-reg-badge').value,
+                rank: document.getElementById('off-reg-rank').value,
+                email: document.getElementById('off-reg-email').value,
+                phone: document.getElementById('off-reg-phone').value,
+                department: document.getElementById('off-reg-dept').value
+            };
+            try {
+                const res = await fetch('/api/officers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    alert('New Officer added successfully!');
+                    e.target.reset();
+                    loadAdminAssignOptions();
+                    loadOfficerWorkloadsTable();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function loadOfficerWorkloadsTable() {
+            try {
+                const res = await fetch('/api/reports/workloads');
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                const list = data.data;
+                const table = document.getElementById('admin-officer-workload-table');
+                table.innerHTML = list.map(o => `
+                    <tr>
+                        <td style="font-family:var(--font-code);">${o.BadgeNumber}</td>
+                        <td style="font-weight:600;">${o.OfficerName}</td>
+                        <td>${o.OfficerRank}</td>
+                        <td style="font-weight:700; color:var(--primary);">${o.ActiveCasesCount}</td>
+                        <td>${o.ResolvedCasesCount}</td>
+                        <td>${o.ClosedCasesCount}</td>
+                        <td style="color:var(--text-muted);">${o.TotalCasesAssigned}</td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // --- MODAL CONTROLLERS ---
+        let activeModalComplaintId = null;
+
+        async function viewComplaintDetails(complaintId, isOfficerMode = false) {
+            activeModalComplaintId = complaintId;
+            try {
+                const res = await fetch('/api/complaints');
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                const complaints = data.data;
+                const c = complaints.find(item => item.ComplaintID === complaintId);
+                
+                if (!c) return;
+
+                document.getElementById('modal-case-title').innerText = c.Title;
+                document.getElementById('modal-case-id').innerText = `CASE-${c.ComplaintID}`;
+                
+                const statusSpan = document.getElementById('modal-case-status');
+                statusSpan.innerText = c.Status;
+                statusSpan.className = `badge ${getStatusBadgeClass(c.Status)}`;
+                
+                document.getElementById('modal-case-category').innerText = c.CrimeType;
+                document.getElementById('modal-case-severity').innerHTML = `<span class="badge ${getSeverityBadgeClass(c.SeverityLevel)}">${c.SeverityLevel}</span>`;
+                document.getElementById('modal-case-citizen').innerText = `${c.CitizenName} (${c.CitizenPhone})`;
+                document.getElementById('modal-case-officer').innerText = c.AssignedOfficer ? `${c.AssignedOfficer} (${c.OfficerBadge})` : 'Unassigned';
+                document.getElementById('modal-case-desc').innerText = c.Description;
+
+                // Load Evidence
+                const evRes = await fetch(`/api/complaints/${complaintId}/evidence`);
+                const evData = await evRes.json();
+                logSqlToMonitor(evData.sql);
+                const evidence = evData.data;
+                
+                const evContainer = document.getElementById('modal-evidence-list');
+                if (evidence.length === 0) {
+                    evContainer.innerHTML = '<p style="font-size:0.8rem; color:var(--text-muted); font-style:italic;">No files/evidence uploaded.</p>';
+                } else {
+                    evContainer.innerHTML = evidence.map(e => `
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); padding:0.5rem 0.75rem; border-radius:6px; font-size:0.8rem; display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <strong style="color:var(--text-main); font-family:var(--font-code);">${e.FileName}</strong>
+                                <div style="font-size:0.7rem; color:var(--text-muted);">${e.Description} (${e.FileSizeKB} KB)</div>
+                            </div>
+                            <span class="info-pill" style="margin:0; font-size:0.65rem;">${e.FileType}</span>
+                        </div>
+                    `).join('');
+                }
+
+                // Load Timeline History Logs
+                const histRes = await fetch(`/api/complaints/${complaintId}/history`);
+                const histData = await histRes.json();
+                logSqlToMonitor(histData.sql);
+                const history = histData.data;
+                
+                const timeline = document.getElementById('modal-timeline');
+                timeline.innerHTML = history.map(h => `
+                    <div class="timeline-item active">
+                        <div class="timeline-time">${h.ChangedAt.replace('T', ' ').replace('.000Z', '')} • Changed By: ${h.ChangedBy}</div>
+                        <div class="timeline-title">Status: ${h.Status}</div>
+                        <div class="timeline-desc">${h.Remarks || 'No notes added.'}</div>
+                    </div>
+                `).join('');
+
+                const officerActionBox = document.getElementById('officer-action-section');
+                if (isOfficerMode && currentOfficer) {
+                    officerActionBox.style.display = 'block';
+                    document.getElementById('update-case-status-select').value = c.Status;
+                    document.getElementById('update-case-remarks').value = '';
+                } else {
+                    officerActionBox.style.display = 'none';
+                }
+
+                document.getElementById('complaint-details-modal').classList.add('active');
+                lucide.createIcons();
+            } catch (err) {
+                alert('Error fetching details: ' + err.message);
+            }
+        }
+
+        async function handleUpdateStatus(e) {
+            e.preventDefault();
+            const payload = {
+                status: document.getElementById('update-case-status-select').value,
+                remarks: document.getElementById('update-case-remarks').value,
+                changedBy: 'Officer',
+                changedById: currentOfficer.OfficerID
+            };
+            try {
+                const res = await fetch(`/api/complaints/${activeModalComplaintId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (res.ok) {
+                    alert('Case status updated successfully.');
+                    closeModal('complaint-details-modal');
+                    loadOfficerComplaints();
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            activeModalComplaintId = null;
+        }
+
+        // --- SQL LABORATORY CODE ---
+        function initSchemaBrowser() {
+            const container = document.getElementById('schema-browser-list');
+            let html = '';
+            for (const [tableName, columns] of Object.entries(SCHEMA_DATA)) {
+                html += `
+                    <div class="schema-table-item">
+                        <div class="schema-table-header" onclick="toggleSchemaTable('${tableName}', this)">
+                            <i data-lucide="chevron-right" style="width:12px; height:12px;"></i>
+                            <strong>${tableName}</strong>
+                        </div>
+                        <div class="schema-cols" id="schema-cols-${tableName}">
+                            ${columns.map(c => `
+                                <div class="schema-col-item">
+                                    <span>${c.name}</span>
+                                    <span class="schema-col-type">${c.type}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function toggleSchemaTable(tableName, header) {
+            const cols = document.getElementById(`schema-cols-${tableName}`);
+            const icon = header.querySelector('i, svg');
+            
+            const isExpanded = cols.classList.toggle('expanded');
+            if (isExpanded) {
+                icon.setAttribute('data-lucide', 'chevron-down');
+            } else {
+                icon.setAttribute('data-lucide', 'chevron-right');
+            }
+            lucide.createIcons();
+        }
+
+        function loadSQLPreset(sql) {
+            document.getElementById('sql-query-input').value = sql;
+        }
+
+        function clearSQLOutput() {
+            document.getElementById('sql-output-panel').innerHTML = '<div class="sql-output-empty">Press "Execute SQL Statement" to see results here.</div>';
+        }
+
+        async function executeSQLQuery() {
+            const query = document.getElementById('sql-query-input').value;
+            const outputPanel = document.getElementById('sql-output-panel');
+            outputPanel.innerHTML = '<div class="sql-output-empty">Executing query against MySQL Server...</div>';
+            
+            try {
+                const res = await fetch('/api/sql/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                const data = await res.json();
+                logSqlToMonitor(data.sql);
+                
+                if (!res.ok) {
+                    outputPanel.innerHTML = `<div class="sql-output-error">MySQL Error:\n${data.error}</div>`;
+                    return;
+                }
+
+                if (data.type === 'select') {
+                    if (data.rows.length === 0) {
+                        outputPanel.innerHTML = '<div class="sql-output-empty">Query ran successfully. Returned 0 rows.</div>';
+                        return;
+                    }
+
+                    let tableHtml = '<div class="table-container"><table><thead><tr>';
+                    data.columns.forEach(col => {
+                        tableHtml += `<th>${col}</th>`;
+                    });
+                    tableHtml += '</tr></thead><tbody>';
+                    
+                    data.rows.forEach(row => {
+                        tableHtml += '<tr>';
+                        data.columns.forEach(col => {
+                            const val = row[col];
+                            tableHtml += `<td>${val !== null ? val : '<em style="color:var(--text-muted);">NULL</em>'}</td>`;
+                        });
+                        tableHtml += '</tr>';
+                    });
+                    tableHtml += '</tbody></table></div>';
+                    
+                    outputPanel.innerHTML = `
+                        <div style="font-size:0.75rem; color:var(--success); font-weight:600; margin-bottom:0.5rem; display:flex; justify-content:space-between;">
+                            <span>Query Executed Successfully</span>
+                            <span>${data.rows.length} rows returned</span>
+                        </div>
+                        ${tableHtml}
+                    `;
+                } else {
+                    outputPanel.innerHTML = `
+                        <div style="font-size:0.75rem; color:var(--success); font-weight:600; margin-bottom:0.5rem;">
+                            ✓ Execution Completed
+                        </div>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">${data.message}</p>
+                    `;
+                }
+            } catch (err) {
+                outputPanel.innerHTML = `<div class="sql-output-error">Connection Error:\n${err.message}</div>`;
+            }
+        }
+
+        // --- HELPERS ---
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'Pending': return 'badge-pending';
+                case 'Assigned': return 'badge-assigned';
+                case 'Under Investigation': return 'badge-investigation';
+                case 'Evidence Gathered': return 'badge-evidence';
+                case 'Resolved': return 'badge-resolved';
+                case 'Closed': return 'badge-closed';
+                default: return 'badge-closed';
+            }
+        }
+
+        function getSeverityBadgeClass(severity) {
+            switch (severity) {
+                case 'Critical': return 'badge-critical';
+                case 'High': return 'badge-high';
+                case 'Medium': return 'badge-medium';
+                case 'Low': return 'badge-low';
+                default: return 'badge-low';
+            }
+        }
+    </script>
+</body>
+</html>
